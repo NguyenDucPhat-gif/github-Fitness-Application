@@ -92,7 +92,7 @@ class FitnessApp:
                     "intensity": a.intensity, "cal": a.calories 
                 })
 
-            # Lấy tiêu chí lọc từ View
+            # Lấy tiêu chí lọc từ View`
             filtered_data = filter_sessions(data, **self.dashboard.filter_bar.criteria())
             
             # Đẩy dữ liệu sang View để vẽ

@@ -98,23 +98,6 @@ class SessionForm(ttk.LabelFrame):
         else:
             self.clear()
 
-        ex_obj = next((e for e in self.exercises if e.name == ex_name), None)
-        act_id = self.editing_id if self.editing_id else f"A{int(datetime.now().timestamp())}"
-        
-       
-        if sport_en == "Running":
-            act = Running(act_id, self.user_id, self.date.get(), minutes, dist, ex_obj, self.var_int.get())
-        elif sport_en == "Swimming":
-            act = Swimming(act_id, self.user_id, self.date.get(), minutes, dist, ex_obj, self.var_int.get())
-        else:
-            act = Cycling(act_id, self.user_id, self.date.get(), minutes, dist, ex_obj, self.var_int.get())
-
-        
-        if self.on_save:
-            self.on_save(act)
-            
-        self.clear()
-
     def fill(self, act):
         self.editing_id = act.activity_id
         self.date.set_date(act.date)
