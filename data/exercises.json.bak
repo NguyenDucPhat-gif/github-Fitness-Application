@@ -100,5 +100,27 @@
         ],
         "equipment": "machine",
         "source": "Free Exercise DB (CC0) / MET: Compendium"
+    },
+    {
+        "exercise_id": "E13",
+        "name": "Trail Running/Walking",
+        "sport": "Running",
+        "calo_rate": 68.6,
+        "primary_muscles": [
+            "quadriceps"
+        ],
+        "equipment": null,
+        "source": "Free Exercise DB (CC0) / MET: Compendium"
+    },
+    {
+        "exercise_id": "E14",
+        "name": "Walking, Treadmill",
+        "sport": "Running",
+        "calo_rate": 68.6,
+        "primary_muscles": [
+            "quadriceps"
+        ],
+        "equipment": "machine",
+        "source": "Free Exercise DB (CC0) / MET: Compendium"
     }
 ]
