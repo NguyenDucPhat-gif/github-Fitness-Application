@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-import datetime
+from datetime import datetime
 import re
 
 
@@ -64,102 +64,79 @@ class PlanItem:
 
 
 class TrainingPlan:
-
-    
-    def __init__(self, plan_id, user_id, name, start_date, end_date, items=None):
+    def __init__(self, plan_id, user_id, name, start_date, end_date, target_minutes=0, sport=None, items=None):
         if not isinstance(name, str) or not name.strip():
             raise ValueError("Tên kế hoạch không được để trống")
-        if date_with_now(start_date) is False:
-             raise ValueError("Ngày bắt đầu không được ở trong quá khứ")
         if not is_valid_date(start_date) or not is_valid_date(end_date):
             raise ValueError("Ngày bắt đầu và ngày kết thúc phải có dạng dd/mm/yyyy")
         if date_key(end_date) < date_key(start_date):
             raise ValueError("Ngày kết thúc phải sau hoặc bằng ngày bắt đầu")
+            
         self.plan_id = plan_id
         self.user_id = user_id
         self.name = name
         self.start_date = start_date
         self.end_date = end_date
+        self.target_minutes = target_minutes  
+        self.sport = sport                    
+        
         self.items = []
         if items is not None:
             for item in items:
                 self.add_plan_item(item)
 
-    def add_plan_item(self, plan_item):
-        d = date_key(plan_item.date)
-        if d < date_key(self.start_date) or d > date_key(self.end_date):
-            raise ValueError("Phạm vi ngày tháng không phù hợp với kế hoạch")
-        for old in self.items:
-            if old.date == plan_item.date and old.exercise_id == plan_item.exercise_id:
-                raise ValueError(f"Đã có mục {plan_item.exercise_id} vào ngày {plan_item.date}")
-        self.items.append(plan_item)
+    
 
-    def remove_plan_item(self, date, exercise_id):
-        for i, item in enumerate(self.items):
-            if item.date == date and item.exercise_id == exercise_id:
-                self.items.pop(i)
-                return True
-        return False
-
-    def get_items_by_date(self, date):
-        return [item for item in self.items if item.date == date]
-
-  
     @property
     def total_planned_minutes(self):
+        if self.items:
+            return sum(item.planned_minutes for item in self.items)
+        return self.target_minutes
+    
+    def validate_start_date_for_new_plan(self):
+        if not date_with_now(self.start_date):
+            raise ValueError("Ngày bắt đầu không được ở trong quá khứ")
+        
+    def get_total_done_minutes(self, activities):
+        if self.items:
+            total = 0
+            for item in self.items:
+                total += self.get_done_minutes(item, activities)
+            return total     
         total = 0
-        for item in self.items:
-            total += item.planned_minutes
-        return total
-
-
-    def get_done_minutes(self, item, activities):
-        done = 0
+        start = date_key(self.start_date)
+        end = date_key(self.end_date)
+        sport_map = {"Chạy bộ": "Running", "Bơi lội": "Swimming", "Đạp xe": "Cycling"}
+        
         for a in activities:
             if a.user_id != self.user_id:
                 continue
-            if a.date != item.date:
-                continue
-            if a.exercise is None:
-                continue
-            if a.exercise.exercise_id != item.exercise_id:
-                continue
-            done += a.duration
-        if done > item.planned_minutes:
-            done = item.planned_minutes
-        return done
-
-    def get_total_done_minutes(self, activities):
-        total = 0
-        for item in self.items:
-            total += self.get_done_minutes(item, activities)
+            if self.sport and self.sport != "Tất cả":
+                sport_en = sport_map.get(self.sport, self.sport)
+                if a.activity_type != sport_en:
+                    continue
+            d = date_key(a.date)
+            if start <= d <= end:
+                total += a.duration
         return total
 
     def get_completion(self, activities):
         planned = self.total_planned_minutes
         if planned == 0:
             return 0.0
-        return round(self.get_total_done_minutes(activities) / planned * 100, 1)
-
-    def get_progress_by_date(self, activities):
-        result = {}
-        for item in self.items:
-            if item.date not in result:
-                result[item.date] = {"date": item.date, "planned": 0, "actual": 0}
-            result[item.date]["planned"] += item.planned_minutes
-            result[item.date]["actual"] += self.get_done_minutes(item, activities)
-        rows = list(result.values())
-        rows.sort(key=lambda r: date_key(r["date"]))
-        return rows
-
-   
-    def to_dict(self):
-        return {"plan_id": self.plan_id, "user_id": self.user_id, "name": self.name,
-                "start_date": self.start_date, "end_date": self.end_date,
-                "items": [i.to_dict() for i in self.items]}
+        done = self.get_total_done_minutes(activities)
+        return min(100.0, round(done / planned * 100, 1))
 
     @staticmethod
     def from_dict(d):
         items = [PlanItem.from_dict(x) for x in d.get("items", [])]
-        return TrainingPlan(d["plan_id"], d["user_id"], d["name"],
-                            d["start_date"], d["end_date"], items)
+        return TrainingPlan(
+            plan_id=d.get("plan_id", d.get("id")),
+            user_id=d.get("user_id", d.get("owner")),
+            name=d["name"],
+            start_date=d.get("start_date", d.get("start")),
+            end_date=d.get("end_date", d.get("end")),
+            target_minutes=d.get("target_minutes", 0),
+            sport=d.get("sport", None),
+            items=items
+        )
