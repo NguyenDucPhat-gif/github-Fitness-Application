@@ -30,7 +30,7 @@ class FitnessApp:
             self.exercises = [Exercise.from_dict(d) for d in DataManager(config.EXERCISES_FILE).load_data()]
             self.wm = WorkoutManager(DataManager(config.ACTIVITIES_FILE), self.exercises)
             self.accounts_db = DataManager(config.ACCOUNTS_FILE)
-            self._check_default_admin()
+            self._check_default_admin()                    
         except Exception as e:
             messagebox.showerror("Lỗi Hệ Thống", f"Không thể khởi tạo dữ liệu: {e}")
             self.root.destroy()
@@ -86,7 +86,9 @@ class FitnessApp:
                 if self.current_user.Access_Level() != "admin" and a.user_id != self.current_user._username:
                     continue
                 data.append({
-                    "id": a.activity_id, "date": a.date, "sport": a.activity_type,
+                    "id": a.activity_id, 
+                    "date": a.date, 
+                    "sport": config.SPORT_VI.get(a.activity_type, a.activity_type),
                     "exercise": a.exercise.name if a.exercise else "",
                     "minutes": a.duration, "distance": a.distance,
                     "intensity": a.intensity, "cal": a.calories 
@@ -197,7 +199,7 @@ class FitnessApp:
                 total_cal = total_min = 0
                 for a in acts:
                     ex_name = a.exercise.name if a.exercise else "N/A"
-                    f.write(f"{a.date:<12} | {a.activity_type:<10} | {ex_name[:16]:<18} | {a.duration:<5} | {a.calories:<6}\n")
+                    f.write(f"{a.date:<12} | {config.SPORT_VI.get(a.activity_type, a.activity_type):<10} | {ex_name[:16]:<18} | {a.duration:<5} | {a.calories:<6}\n")
                     total_cal += a.calories
                     total_min += a.duration
                 f.write("-"*65 + "\n" + f"{'TỔNG CỘNG:':<45} | {total_min:<5} | {total_cal:<6}\n" + "="*65 + "\n")
