@@ -14,48 +14,38 @@ def progress_color(pct):
         return COLOR_MID
     return COLOR_HIGH
 
-class CircularProgress(tk.Canvas):
-    """Vong tron tien do. Dung: widget.set(75, "Ten ke hoach")."""
-    def __init__(self, master, size=150, thickness=14, bg="white", **kw):
-        super().__init__(master, width=size, height=size, bg=bg,
-                         highlightthickness=0, **kw)
-        self.thickness = thickness
-        self.value = 0.0
-        self.caption = ""
-        self.bind("<Configure>", lambda e: self.redraw())
-    def set(self, value, caption=""):
-        try:
-            v = float(value)
-        except (TypeError, ValueError):
-            v = 0.0
-        self.value = max(0.0, min(100.0, v))
-        self.caption = caption
-        self.redraw()
-    def redraw(self):
-        self.delete("all")
-        w, h = self.winfo_width(), self.winfo_height()
-        cap_h = 24 if self.caption else 0
-        side = min(w, h - cap_h)
-        if side < 40:
-            return
-        pad = self.thickness / 2 + 4
-        x0 = (w - side) / 2 + pad
-        y0 = pad
-        x1 = x0 + side - 2 * pad
-        y1 = y0 + side - 2 * pad
-        self.create_oval(x0, y0, x1, y1, outline="#e3e7ef", width=self.thickness)
-        if self.value > 0:
-            extent = -min(359.9, 3.6 * self.value)      # 360 se khong ve duoc
-            self.create_arc(x0, y0, x1, y1, start=90, extent=extent, style="arc",
-                            outline=progress_color(self.value), width=self.thickness)
-        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        self.create_text(cx, cy, text=f"{self.value:.0f}%",
-                         font=("Segoe UI", max(10, int(side / 6)), "bold"),
-                         fill=progress_color(self.value))
-        if self.caption:
-            self.create_text(w / 2, h - cap_h / 2, text=self.caption,
-                             font=FONT, fill="#444", width=max(w - 8, 20))
+import tkinter as tk
 
+class CircularProgress(tk.Canvas):
+    def __init__(self, master, size=100, bg="white", **kwargs):
+        super().__init__(master, width=size, height=size, bg=bg, highlightthickness=0, **kwargs)
+        self.size = size
+        pad = size * 0.1
+        self.create_oval(pad, pad, size - pad, size - pad, outline="#e0e0e0", width=10)
+        self.text_id = self.create_text(size / 2, size / 2, text="0%", font=("Arial", int(size/6), "bold"), fill="black")
+        self.arc_id = None
+
+    def set(self, percent, label=""):
+        display_percent = min(100, percent)
+        self.itemconfig(self.text_id, text=f"{display_percent:.0f}%")
+        
+        if self.arc_id:
+            self.delete(self.arc_id)
+            self.arc_id = None
+
+        if display_percent <= 0:
+            return
+
+        pad = self.size * 0.1
+        color = progress_color(display_percent) 
+
+        if display_percent >= 100:
+            # Dùng OVAL cho 100% để không bị lỗi Tkinter
+            self.arc_id = self.create_oval(pad, pad, self.size - pad, self.size - pad, outline=color, width=10)
+        else:
+            # Dùng ARC cho < 100%
+            extent = -(display_percent / 100) * 360
+            self.arc_id = self.create_arc(pad, pad, self.size - pad, self.size - pad, start=90, extent=extent, style=tk.ARC, outline=color, width=10)
 def _nice_max(v):
     """Lam tron tran truc Y de chia duoc 4 khoang deu."""
     raw = max(v, 4) / 4.0                    # toi thieu 4 de nhan truc Y la so nguyen
