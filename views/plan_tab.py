@@ -9,6 +9,7 @@ from views.date_entry import create_date_entry
 from views.dialogs import confirm_delete
 from views.theme import ROW_DONE, ROW_LATE
 from controllers.data_manager import DataManager
+from models.plan import TrainingPlan, PlanItem 
 
 PLAN_COLS = [("id", "ID", 40), ("name", "Tên kế hoạch", 170), ("sport", "Môn", 80),
              ("target", "Mục tiêu (phút)", 100), ("done", "Đã tập (phút)", 95),
@@ -113,29 +114,11 @@ class PlanTab(ttk.Frame):
             return plans
         return [p for p in plans if p["owner"] == self.user]
 
-    def _calc_progress(self, plan):
-        """Tính số phút đã tập và % hoàn thành từ wm.activities_list"""
-        start = datetime.strptime(plan["start"], "%d/%m/%Y")
-        end = datetime.strptime(plan["end"], "%d/%m/%Y")
-        done = 0
-        
-        for a in self.wm.activities_list:
-            if a.user_id != plan["owner"]: continue
-            # Kiểm tra môn (Nếu plan chọn Tất cả thì bỏ qua)
-            if plan["sport"] != "Tất cả":
-                sport_en = config.SPORT_EN.get(plan["sport"], plan["sport"])
-                if a.activity_type != sport_en: continue
-                
-            try:
-                act_date = datetime.strptime(a.date, "%d/%m/%Y")
-            except ValueError:
-                continue
-                
-            if start <= act_date <= end:
-                done += a.duration
-                
-        target = plan["target_minutes"]
-        pct = min(100.0, (done / target) * 100) if target > 0 else 0.0
+    def _calc_progress(self, plan_dict):
+       
+        plan_obj = TrainingPlan.from_dict(plan_dict) 
+        pct = plan_obj.get_completion(self.wm.activities_list)
+        done = plan_obj.get_total_done_minutes(self.wm.activities_list)
         return done, pct
 
     def _get_sessions_for_chart(self):
@@ -241,6 +224,12 @@ class PlanTab(ttk.Frame):
         plan_info = self._read_plan()
         if not plan_info:
             return
+        try:
+            test_plan = TrainingPlan.from_dict({**plan_info, "id": 0})
+            test_plan.validate_start_date_for_new_plan()
+        except ValueError as e:
+            messagebox.showwarning("Sai dữ liệu", str(e))
+            return    
             
         plans = self.db_plans.load_data()
         new_id = max([p["id"] for p in plans], default=0) + 1
@@ -253,7 +242,6 @@ class PlanTab(ttk.Frame):
             self.refresh()
         else:
             messagebox.showerror("Lỗi", "Không thể lưu kế hoạch.")
-
     def delete_plan(self):
         sel = self.tree.selection()
         if not sel:
