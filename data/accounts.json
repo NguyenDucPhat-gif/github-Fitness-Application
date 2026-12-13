@@ -28,13 +28,21 @@
         "fullname": "phunqoo",
         "email": "pngo1202@gmail.com",
         "role": "user",
-        "calories_aim": 2104
+        "calories_aim": 210424
     },
     {
         "username": "phathihi",
         "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
         "fullname": "phathihi",
         "email": "hihi@gmail.com",
+        "role": "user",
+        "calories_aim": 2000
+    },
+    {
+        "username": "ducphathihi",
+        "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+        "fullname": "ducphathihi",
+        "email": "hihihi@gmail.com",
         "role": "user",
         "calories_aim": 2000
     }

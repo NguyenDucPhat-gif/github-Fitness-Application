@@ -148,7 +148,7 @@ class PlanTab(ttk.Frame):
         today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
         
         for p in self._get_plans():
-            done, pct = self._calc_progress(p)
+            done, pct = self._calc_progress(p)  
             tag = ""
             if pct >= 100:
                 tag = "done"

@@ -25,7 +25,7 @@ class SportActivity:
         self.activity_id = activity_id
         self.user_id = user_id
         self.date = date              
-        self.duration = duration      
+        self.duration = duration
         self.distance = distance
         self.exercise = exercise      
         self.intensity = intensity

@@ -1,39 +1,29 @@
 [
     {
-        "name": "Giam can cap toc",
-        "sport": "Chạy bộ",
-        "target_minutes": 150,
-        "start": "10/11/2026",
-        "end": "12/11/2026",
-        "owner": "phatdepzai",
+        "name": "đức phát giảm 20 cân cấp tốc",
+        "sport": "Tất cả",
+        "target_minutes": 1000,
+        "start": "12/12/2026",
+        "end": "19/12/2026",
+        "owner": "admin",
         "id": 1
     },
     {
-<<<<<<< HEAD
-        "name": "giam can",
-        "sport": "Tất cả",
-        "target_minutes": 50,
-        "start": "21/11/2026",
-        "end": "22/11/2026",
-        "owner": "admin",
-        "id": 2
-=======
         "name": "hihi",
         "sport": "Tất cả",
         "target_minutes": 150,
-        "start": "14/12/2026",
-        "end": "24/12/2026",
-        "owner": "admin",
+        "start": "12/12/2026",
+        "end": "12/12/2026",
+        "owner": "ducphathihi",
         "id": 2
     },
     {
-        "name": "hihi",
+        "name": "giam 50kg cap vu tru",
         "sport": "Tất cả",
-        "target_minutes": 100,
-        "start": "11/12/2026",
-        "end": "11/12/2026",
-        "owner": "phathihi",
+        "target_minutes": 120,
+        "start": "12/12/2026",
+        "end": "23/12/2026",
+        "owner": "admin",
         "id": 3
->>>>>>> f9b70a20c56c3fc26f31deb94a8c896ffb8ef450
     }
 ]
