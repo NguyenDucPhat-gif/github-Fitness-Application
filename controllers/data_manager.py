@@ -6,22 +6,19 @@ class DataManager:
         self.file_path = file_path
 
     def load_data(self):
-        
         try:
             with open(self.file_path, 'r', encoding='utf-8') as file:
                 data = json.load(file)
-                
                 return data if isinstance(data, list) else []
-                
         except FileNotFoundError:
             return []
         except json.JSONDecodeError:
-            print(f"Lỗi: File {self.file_path} sai định dạng. Trả về dữ liệu rỗng.")
+            print(f"Cảnh báo: File {self.file_path} bị hỏng. Đang tự động khôi phục...")
+            self.save_data([]) 
             return []
         except Exception as e:
             print(f"Lỗi không xác định khi đọc file: {e}")
             return []
-
     def save_data(self, data):
         try:
             folder = os.path.dirname(self.file_path)

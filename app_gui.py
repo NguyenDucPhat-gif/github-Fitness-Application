@@ -15,6 +15,7 @@ from controllers.crawler import update_exercises
 
 from models.account import Account, Admin
 from models.sports import Exercise
+from models.plan import TrainingPlan
 
 class FitnessApp:
     def __init__(self, root):
@@ -66,6 +67,65 @@ class FitnessApp:
     def on_login_success(self, account_obj):
         self.current_user = account_obj
         self.show_main_dashboard()
+        self.check_and_remind_schedule() 
+       
+
+    def check_and_remind_schedule(self):
+        """Kiểm tra kế hoạch và hiển thị nhắc nhở chi tiết (số phút, % hoàn thành)"""
+        if not self.current_user or self.current_user.Access_Level() == "admin":
+            return
+
+        today = datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+        plans_db = DataManager(config.PLANS_FILE)
+        plans = plans_db.load_data()
+
+        active_plans_info = []
+        for p in plans:
+            if p.get("owner") != self.current_user._username:
+                continue
+            
+            try:
+                start_date = datetime.strptime(p["start"], "%d/%m/%Y")
+                end_date = datetime.strptime(p["end"], "%d/%m/%Y")
+                
+               
+                if start_date <= today <= end_date:
+                  
+                    plan_obj = TrainingPlan.from_dict(p)
+                    
+                    
+                    done_mins = plan_obj.get_total_done_minutes(self.wm.activities_list)
+                    pct = plan_obj.get_completion(self.wm.activities_list)
+                    target = plan_obj.target_minutes
+                    
+                  
+                    sport_display = p.get("sport", "Tất cả")
+                    info = f"🎯 {p['name']} (Môn: {sport_display}):\n"
+                    info += f"   - Mục tiêu: {target} phút\n"
+                    info += f"   - Đã làm được: {done_mins} phút ({pct:.1f}%)\n"
+                    
+                    if pct < 100:
+                        remaining = max(0, target - done_mins)
+                        info += f"   - Còn thiếu: {remaining} phút để đạt 100%"
+                    else:
+                        info += f"   - Trạng thái: Đã hoàn thành xuất sắc! 🎉"
+                    
+                    active_plans_info.append(info)
+            except (ValueError, KeyError):
+                continue
+
+      
+        if active_plans_info:
+            message = "Chào bạn,\nHôm nay bạn có kế hoạch tập luyện đang diễn ra:\n\n"
+            message += "\n\n".join(active_plans_info)
+            message += "\n\nHãy cố gắng hoàn thành nhé!"
+            
+           
+            self.root.after(500, lambda: messagebox.showinfo(
+                "⏰ Nhắc nhở luyện tập",
+                message,
+                parent=self.root
+            ))
 
     def show_main_dashboard(self):
         self.clear_screen()

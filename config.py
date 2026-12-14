@@ -5,6 +5,7 @@ from pathlib import Path
 ACCOUNTS_FILE = "data/accounts.json"
 ACTIVITIES_FILE = "data/activities.json"
 EXERCISES_FILE = "data/exercises.json"
+PLANS_FILE = "plans.json"
 
 
 # --- Đường dẫn dữ liệu (Dùng cho data.py) ---
