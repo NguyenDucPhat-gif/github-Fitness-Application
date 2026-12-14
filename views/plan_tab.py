@@ -24,7 +24,7 @@ class PlanTab(ttk.Frame):
         super().__init__(master)
         self.wm = wm 
         self.user, self.role = "", config.ROLE_USER
-        self.db_plans = DataManager("plans.json") 
+        self.db_plans = DataManager(config.PLANS_FILE) 
         
         self.columnconfigure(0, weight=3)
         self.columnconfigure(1, weight=1)

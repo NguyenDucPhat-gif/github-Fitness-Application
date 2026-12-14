@@ -7,42 +7,26 @@
         "role": "admin"
     },
     {
-        "username": "Nhi",
-        "password": "69f8f5b307bb5afa82be64daf85ef0df04acb17d086b29b1b5f30316b2352a97",
-        "fullname": "Nhi",
-        "email": "phatdeptrai@gmail.com",
-        "role": "user",
-        "calories_aim": 2000
-    },
-    {
-        "username": "ducphat",
-        "password": "3c6b265eed880461f07b4c4f905f9b5d398710163d7798a3d1b3aec2954e02f5",
-        "fullname": "ducphat",
-        "email": "yeuga@gmail.com",
+        "username": "nguyenvana",
+        "password": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+        "fullname": "Nguyễn Văn A",
+        "email": "nva@gmail.com",
         "role": "user",
         "calories_aim": 500
     },
     {
-        "username": "phunqoo",
-        "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-        "fullname": "phunqoo",
-        "email": "pngo1202@gmail.com",
+        "username": "tranthib",
+        "password": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+        "fullname": "Trần Thị B",
+        "email": "ttb@gmail.com",
         "role": "user",
-        "calories_aim": 210424
+        "calories_aim": 2000
     },
     {
         "username": "phathihi",
         "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
         "fullname": "phathihi",
-        "email": "hihi@gmail.com",
-        "role": "user",
-        "calories_aim": 2000
-    },
-    {
-        "username": "ducphathihi",
-        "password": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
-        "fullname": "ducphathihi",
-        "email": "hihihi@gmail.com",
+        "email": "nguyenphat@gmafdf.com",
         "role": "user",
         "calories_aim": 2000
     }

@@ -122,16 +122,5 @@
         ],
         "equipment": "machine",
         "source": "Free Exercise DB (CC0) / MET: Compendium"
-    },
-    {
-        "exercise_id": "E15",
-        "name": "Fan Bike",
-        "sport": "Cycling",
-        "calo_rate": 8.8,
-        "primary_muscles": [
-            "quadriceps"
-        ],
-        "equipment": "machine",
-        "source": "Free Exercise DB (CC0) / MET: Compendium"
     }
 ]

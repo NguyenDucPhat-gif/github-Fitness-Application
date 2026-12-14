@@ -24,7 +24,7 @@ class Account(ABC):
    
     @email.setter
     def email(self, value):
-     pattern =r"^[\w\.-]+@[\w\.-]+\.\w+$"
+     pattern = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
      if not re.match(pattern, value):  
       raise ValueError("Email không hợp lệ")
      self._email= value

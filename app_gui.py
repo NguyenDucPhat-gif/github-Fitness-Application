@@ -154,7 +154,8 @@ class FitnessApp:
     
             # 1. GÁN filtered_data TRƯỚC
             filtered_data = filter_sessions(data, **self.dashboard.filter_bar.criteria())
-    
+            for row in filtered_data:
+               row["sport"] = config.SPORT_VI.get(row["sport"], row["sport"])
             # 2. SAU ĐÓ mới dùng
             self.dashboard.table.load(filtered_data)
             self._update_charts(filtered_data)

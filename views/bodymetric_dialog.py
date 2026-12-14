@@ -41,11 +41,20 @@ class BodyMetricDialog(tk.Toplevel):
         ttk.Button(btns, text="Đóng", command=self.destroy).grid(row=0, column=1, padx=5)
 
     def save_metric(self):
-        try:
-            w = float(self.var_weight.get())
-            h = float(self.var_height.get())
-            date_str = self.date_entry.get()
+       
+        weight_str = self.var_weight.get().strip()
+        height_str = self.var_height.get().strip()
 
+       
+        if not weight_str or not height_str:
+            messagebox.showwarning("Lỗi nhập liệu", "Không được để trống cân nặng hoặc chiều cao!", parent=self)
+            return # Dừng hàm, không chạy tiếp xuống dưới
+        try:
+            w = float(weight_str)
+            h = float(height_str)
+            date_str = self.date_entry.get()
+            if not w or h:
+                messagebox.showerror("Lỗi nhập liệu","Không được để trống ô chiều cao hoặc cân nặng")
  
             metric = BodyMetric(
                 metric_id=f"M{int(datetime.now().timestamp())}",
@@ -63,4 +72,4 @@ class BodyMetricDialog(tk.Toplevel):
                 messagebox.showerror("Lỗi", "Không thể lưu dữ liệu.", parent=self)
 
         except ValueError as e:
-            messagebox.showwarning("Sai dữ liệu", str(e), parent=self)
+            messagebox.showwarning("Sai dữ liệu", "Cân nặng và chiều cao phải là số!", parent=self)
