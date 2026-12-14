@@ -6,6 +6,7 @@ ACCOUNTS_FILE = "data/accounts.json"
 ACTIVITIES_FILE = "data/activities.json"
 EXERCISES_FILE = "data/exercises.json"
 PLANS_FILE = "data/plans.json"
+BODY_METRICS_FILE="data/bodymetrics.json"
 
 
 # --- Đường dẫn dữ liệu (Dùng cho data.py) ---

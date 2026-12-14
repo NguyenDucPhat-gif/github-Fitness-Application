@@ -1,26 +1,10 @@
 [
     {
-        "metric_id": "M1701000001",
-        "user_id": "nguyenvana",
-        "date": "10/12/2026",
-        "weight_kg": 70.0,
-        "height_cm": 170.0,
-        "bmi": 24.2
-    },
-    {
-        "metric_id": "M1701000002",
-        "user_id": "tranthib",
-        "date": "01/12/2026",
-        "weight_kg": 55.0,
-        "height_cm": 160.0,
-        "bmi": 21.5
-    },
-    {
-        "metric_id": "M1701000003",
-        "user_id": "admin",
-        "date": "15/12/2026",
-        "weight_kg": 80.0,
-        "height_cm": 175.0,
-        "bmi": 26.1
+        "metric_id": "M1797239645",
+        "user_id": "phathihi",
+        "date": "14/12/2026",
+        "weight_kg": 56.0,
+        "height_cm": 54.0,
+        "bmi": 192.0
     }
 ]

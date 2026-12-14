@@ -75,5 +75,16 @@
         "distance": 0.0,
         "intensity": "Vừa",
         "calories": 1082.4
+    },
+    {
+        "activity_id": "A1797239629",
+        "user_id": "phathihi",
+        "type": "Swimming",
+        "exercise_id": "E03",
+        "date": "14/12/2026",
+        "duration": 1.0,
+        "distance": 0.0,
+        "intensity": "Vừa",
+        "calories": 11.0
     }
 ]

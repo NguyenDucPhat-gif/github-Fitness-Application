@@ -2,7 +2,7 @@ import re
 
 
 
-class BodyMetric:
+class  BodyMetric:
     MIN_WEIGHT = 20       # kg
     MAX_WEIGHT = 300
     MIN_HEIGHT = 50       # cm
