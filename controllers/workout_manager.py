@@ -1,9 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Created on Fri Sep 11 14:39:54 2026
 
-@author: this pc
-"""
 
 from models.sports import activity_from_dict
 

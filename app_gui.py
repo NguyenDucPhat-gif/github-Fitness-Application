@@ -139,34 +139,31 @@ class FitnessApp:
     # ================= XỬ LÝ LOGIC (BACKEND) =================
     def refresh_table(self):
         if not self.dashboard: return
-        
+    
         try:
             data = []
             for a in self.wm.activities_list:
                 if self.current_user.Access_Level() != "admin" and a.user_id != self.current_user._username:
                     continue
                 data.append({
-                    "id": a.activity_id, 
-                    "date": a.date, 
-                    "sport": config.SPORT_VI.get(a.activity_type, a.activity_type),
+                    "id": a.activity_id, "date": a.date, "sport": a.activity_type,
                     "exercise": a.exercise.name if a.exercise else "",
                     "minutes": a.duration, "distance": a.distance,
-                    "intensity": a.intensity, "cal": a.calories 
+                    "intensity": a.intensity, "cal": a.calories
                 })
-
-            # Lấy tiêu chí lọc từ View`
+    
+            # 1. GÁN filtered_data TRƯỚC
             filtered_data = filter_sessions(data, **self.dashboard.filter_bar.criteria())
-            
-            # Đẩy dữ liệu sang View để vẽ
+    
+            # 2. SAU ĐÓ mới dùng
             self.dashboard.table.load(filtered_data)
             self._update_charts(filtered_data)
-            
+    
             if hasattr(self.dashboard, 'plan_tab'):
                 self.dashboard.plan_tab.refresh()
-                
+    
         except Exception as e:
             messagebox.showerror("Lỗi", f"Không thể hiển thị danh sách: {e}")
-
     def _update_charts(self, rows):
         if not self.dashboard: return
         

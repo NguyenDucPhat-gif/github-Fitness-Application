@@ -1,215 +1,57 @@
 [
     {
-        "activity_id": "A1793253019",
-        "user_id": "admin",
-        "type": "Running",
-        "exercise_id": "E02",
-        "date": "29/10/2026",
-        "duration": 20.0,
-        "distance": 12.0,
-        "intensity": "Cao",
-        "calories": 1170.0
-    },
-    {
-        "activity_id": "A1793254231",
-        "user_id": "ducphat",
-        "type": "Swimming",
-        "exercise_id": "E03",
-        "date": "29/10/2026",
-        "duration": 50.0,
-        "distance": 0,
-        "intensity": "Vừa",
-        "calories": 500.0
-    },
-    {
-        "activity_id": "A1793254249",
-        "user_id": "ducphat",
-        "type": "Swimming",
-        "exercise_id": "E04",
-        "date": "29/10/2026",
-        "duration": 20.0,
-        "distance": 0,
-        "intensity": "Vừa",
-        "calories": 160.0
-    },
-    {
-        "activity_id": "A1794202329",
-        "user_id": "admin",
-        "type": "Swimming",
-        "exercise_id": "E04",
-        "date": "09/11/2026",
-        "duration": 5.0,
-        "distance": 0,
-        "intensity": "Vừa",
-        "calories": 40.0
-    },
-    {
-        "activity_id": "A1795192642",
-        "user_id": "phunqoo",
-        "type": "Swimming",
-        "exercise_id": "E03",
-        "date": "20/11/2026",
-        "duration": 120.0,
-        "distance": 10.0,
-        "intensity": "Vừa",
-        "calories": 1320.0
-    },
-    {
-        "activity_id": "A1795222007",
-        "user_id": "phunqoo",
-        "type": "Running",
-        "exercise_id": "E09",
-        "date": "21/11/2026",
-        "duration": 200.0,
-        "distance": 120.0,
-        "intensity": "Vừa",
-        "calories": 21952.0
-    },
-    {
-        "activity_id": "A1795222154",
-        "user_id": "phunqoo",
-        "type": "Cycling",
-        "exercise_id": "E06",
-        "date": "21/11/2026",
-        "duration": 120.0,
-        "distance": 0.0,
-        "intensity": "Vừa",
-        "calories": 1296.0
-    },
-    {
-        "activity_id": "A1795222481",
-        "user_id": "admin",
-        "type": "Running",
-        "exercise_id": "E09",
-        "date": "21/11/2026",
-        "duration": 25.0,
-        "distance": 15.0,
-        "intensity": "Vừa",
-        "calories": 2744.0
-    },
-    {
-        "activity_id": "A1795222483",
-        "user_id": "admin",
-        "type": "Running",
-        "exercise_id": "E09",
-        "date": "21/11/2026",
-        "duration": 25.0,
-        "distance": 15.0,
-        "intensity": "Vừa",
-        "calories": 2744.0
-    },
-    {
-        "activity_id": "A1795222605",
-        "user_id": "admin",
-        "type": "Cycling",
-        "exercise_id": "E05",
-        "date": "21/11/2026",
-        "duration": 150.0,
-        "distance": 0.0,
-        "intensity": "Vừa",
-        "calories": 945.0
-    },
-    {
-        "activity_id": "A1795222606",
-        "user_id": "admin",
-        "type": "Cycling",
-        "exercise_id": "E05",
-        "date": "21/11/2026",
-        "duration": 150.0,
-        "distance": 0.0,
-        "intensity": "Vừa",
-        "calories": 945.0
-    },
-    {
-        "activity_id": "A1795224115",
+        "activity_id": "A1797027675",
         "user_id": "phunqoo",
         "type": "Swimming",
         "exercise_id": "E04",
-        "date": "21/11/2026",
-        "duration": 200.0,
-        "distance": 5.0,
-        "intensity": "Vừa",
-<<<<<<< HEAD
-        "calories": 1760.0
-    },
-    {
-        "activity_id": "A1796815974",
-        "user_id": "phunqoo",
-        "type": "Swimming",
-        "exercise_id": "E04",
-        "date": "09/12/2026",
+        "date": "12/12/2026",
         "duration": 120.0,
         "distance": 0.0,
         "intensity": "Vừa",
         "calories": 1056.0
-=======
-        "calories": 1320.0
     },
     {
-        "activity_id": "A1796964492",
-        "user_id": "admin",
-        "type": "Swimming",
-        "exercise_id": "E03",
-        "date": "14/12/2026",
-        "duration": 150.0,
-        "distance": 0.0,
+        "activity_id": "A1797027729",
+        "user_id": "phunqoo",
+        "type": "Running",
+        "exercise_id": "E09",
+        "date": "11/12/2026",
+        "duration": 240.0,
+        "distance": 10.0,
         "intensity": "Vừa",
-        "calories": 1650.0
+        "calories": 17150.0
     },
     {
-        "activity_id": "A1796964521",
+        "activity_id": "A1797037913",
+        "user_id": "admin",
+        "type": "Cycling",
+        "exercise_id": "E11",
+        "date": "10/12/2026",
+        "duration": 200.0,
+        "distance": 5.0,
+        "intensity": "Vừa",
+        "calories": 1584.0
+    },
+    {
+        "activity_id": "A1797047201",
         "user_id": "admin",
         "type": "Swimming",
-        "exercise_id": "E03",
-        "date": "10/12/2026",
-        "duration": 40.0,
+        "exercise_id": "E04",
+        "date": "12/12/2026",
+        "duration": 120.0,
+        "distance": 2.0,
+        "intensity": "Cao",
+        "calories": 1372.8
+    },
+    {
+        "activity_id": "A1797047287",
+        "user_id": "ducphathihi",
+        "type": "Swimming",
+        "exercise_id": "E04",
+        "date": "12/12/2026",
+        "duration": 50.0,
         "distance": 0.0,
         "intensity": "Vừa",
         "calories": 440.0
-    },
-    {
-        "activity_id": "A1796964771",
-        "user_id": "phathihi",
-        "type": "Running",
-        "exercise_id": "E12",
-        "date": "11/12/2026",
-        "duration": 1.0,
-        "distance": 0.0,
-        "intensity": "Vừa",
-        "calories": 68.6
-    },
-    {
-        "activity_id": "A1796964784",
-        "user_id": "phathihi",
-        "type": "Running",
-        "exercise_id": "E01",
-        "date": "14/12/2026",
-        "duration": 20.0,
-        "distance": 0.0,
-        "intensity": "Vừa",
-        "calories": 1200.0
-    },
-    {
-        "activity_id": "A1796964801",
-        "user_id": "phathihi",
-        "type": "Cycling",
-        "exercise_id": "E05",
-        "date": "14/12/2026",
-        "duration": 150.0,
-        "distance": 0.0,
-        "intensity": "Vừa",
-        "calories": 945.0
-    },
-    {
-        "activity_id": "A1796965590",
-        "user_id": "phathihi",
-        "type": "Swimming",
-        "exercise_id": "E03",
-        "date": "11/12/2026",
-        "duration": 5.0,
-        "distance": 0.0,
-        "intensity": "Vừa",
-        "calories": 55.0
->>>>>>> f9b70a20c56c3fc26f31deb94a8c896ffb8ef450
     }
 ]
